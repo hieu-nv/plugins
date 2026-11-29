@@ -39,6 +39,15 @@ node scripts/install-pstack-antigravity.mjs
 
 that renders `pstack/` directly into `~/.gemini/config/plugins/pstack/` (preserving any existing `rules/pstack-models.md`; pass `--out <dir>` or `--reset-models` as needed) without duplicating skills into `harness/pstack/`. antigravity loads `~/.gemini/config/plugins/pstack/` on the next turn (manage it with `/plugin`). the [antigravity adapter](./docs/harness/antigravity.md) maps cursor tools, subagents, paths, and model roles (`~/.gemini/config/plugins/pstack/rules/pstack-models.md`, defaulting to `inherit`), exposes all command skills for auto-discovery (renaming `swarm` to `pstack-swarm` so it does not shadow antigravity's built-in swarm), and keeps `principle-*` skills on demand. in the antigravity cli, `/poteto-mode` is `/pstack:poteto-mode` and `/setup-pstack` is `/pstack:setup-pstack`.
 
+in github copilot cli, register a local checkout as a marketplace and install pstack:
+
+```bash
+copilot plugin marketplace add /path/to/plugins
+copilot plugin install pstack@pstack-copilot
+```
+
+the cli loads the skills directly from the checkout, so changes take effect in a new session without copying or updating the plugin. in vs code, set `chat.pluginLocations` to `{ "./pstack": true }` in workspace settings instead of installing a copy. start a new copilot session, then run `/poteto-mode`. the [copilot adapter](./docs/harness/copilot.md) maps cursor-specific instructions to available copilot tools; model selection uses copilot's session controls. features without an equivalent are reported as skipped.
+
 ## get started
 
 two steps:
