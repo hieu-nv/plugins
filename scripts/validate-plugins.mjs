@@ -116,6 +116,30 @@ for (const entry of claudeMarketplace.plugins ?? []) {
   }
 }
 
+const copilotMarketplacePath = resolve(root, ".github/plugin/marketplace.json");
+const copilotMarketplace = existsSync(copilotMarketplacePath)
+  ? loadJSON(copilotMarketplacePath)
+  : { plugins: [] };
+
+if (existsSync(copilotMarketplacePath) && !validateMarketplace(copilotMarketplace)) {
+  fail("Copilot marketplace.json schema validation failed:");
+  for (const err of validateMarketplace.errors) {
+    console.error(`  ${err.instancePath || "/"}: ${err.message}`);
+  }
+}
+
+for (const entry of copilotMarketplace.plugins ?? []) {
+  const pluginJsonPath = resolve(root, entry.source, "plugin.json");
+  if (!existsSync(pluginJsonPath)) {
+    fail(`Plugin "${entry.name}": missing plugin.json in "${entry.source}"`);
+    continue;
+  }
+  const pluginJson = loadJSON(pluginJsonPath);
+  if (pluginJson.name !== entry.name) {
+    fail(`Plugin "${entry.name}": Copilot marketplace name does not match plugin.json name "${pluginJson.name}"`);
+  }
+}
+
 const manifestPaths = [
   ".cursor-plugin/plugin.json",
   ".claude-plugin/plugin.json",
@@ -125,6 +149,7 @@ const sources = new Map();
 for (const entry of [
   ...(marketplace.plugins ?? []),
   ...(claudeMarketplace.plugins ?? []),
+  ...(copilotMarketplace.plugins ?? []),
 ]) {
   sources.set(resolve(root, entry.source), entry.name);
 }

@@ -1,0 +1,6 @@
+---
+description: Copilot adapter for pstack skills
+alwaysApply: true
+---
+
+When using a pstack skill, first read `docs/harness/copilot.md` from the plugin root containing that skill. Follow its Copilot mappings when the skill uses Cursor-specific names or conflicts with the adapter. This applies only to pstack workflows.

@@ -31,6 +31,15 @@ claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:p
 
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 
+in github copilot cli, register a local checkout as a marketplace and install pstack:
+
+```bash
+copilot plugin marketplace add /path/to/plugins
+copilot plugin install pstack@pstack-copilot
+```
+
+the cli loads the skills directly from the checkout, so changes take effect in a new session without copying or updating the plugin. in vs code, set `chat.pluginLocations` to `{ "./pstack": true }` in workspace settings instead of installing a copy. start a new copilot session, then run `/poteto-mode`. the [copilot adapter](./docs/harness/copilot.md) maps cursor-specific instructions to available copilot tools; model selection uses copilot's session controls. features without an equivalent are reported as skipped.
+
 ## get started
 
 two steps:
