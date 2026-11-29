@@ -1,0 +1,19 @@
+{
+  "name": "pstack-copilot",
+  "owner": {
+    "name": "Cursor",
+    "email": "plugins@cursor.com"
+  },
+  "plugins": [
+    {
+      "name": "origin-apps",
+      "source": "./origin-apps",
+      "description": "Skills for building on the Cursor Origin API."
+    },
+    {
+      "name": "pstack",
+      "source": "./pstack",
+      "description": "Rigorous agent workflows you can parallelize with confidence."
+    }
+  ]
+}
